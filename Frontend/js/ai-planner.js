@@ -16,8 +16,17 @@ document.addEventListener("DOMContentLoaded", () => {
         planCount: document.getElementById("planCount"),
         planActions: document.getElementById("planActions"),
         selectedCount: document.getElementById("selectedTaskCount"),
-        save: document.getElementById("saveTasksButton")
-    };
+        save: document.getElementById("saveTasksButton"),
+
+/* Guided planner elements */
+guidedProgress: document.getElementById("guidedProgress"),
+guidedOptions: document.getElementById("guidedOptions"),
+guidedStepTitle: document.getElementById("guidedStepTitle"),
+guidedStepCount: document.getElementById("guidedStepCount"),
+guidedProgressFill: document.getElementById("guidedProgressFill"),
+guidedProgressHint: document.getElementById("guidedProgressHint")
+};
+    
 
     if (!api || !elements.messages || !elements.form || !elements.input) {
         console.error("TaskFlow AI: Required page elements or API are missing.");
@@ -31,6 +40,131 @@ document.addEventListener("DOMContentLoaded", () => {
     let isSaving = false;
 
     const MAX_HISTORY = 12;
+
+    // ==========================================
+// GUIDED PLANNER STATE
+// ==========================================
+
+const GUIDED_TOTAL_STEPS = 5;
+
+let guidedPlanner = {
+    active: false,
+    stage: 0,
+    goal: "",
+    availableTime: "",
+    topics: [],
+    hardestTopic: "",
+    planningStyle: "",
+    constraints: ""
+};
+
+// Update the progress indicator.
+function updateGuidedProgress(step, title, hint) {
+    if (!elements.guidedProgress) return;
+
+    elements.guidedProgress.hidden = false;
+
+    elements.guidedStepTitle.textContent = title;
+    elements.guidedStepCount.textContent =
+        `Step ${step} of ${GUIDED_TOTAL_STEPS}`;
+
+    elements.guidedProgressFill.style.width =
+        `${(step / GUIDED_TOTAL_STEPS) * 100}%`;
+
+    elements.guidedProgressHint.textContent = hint;
+}
+
+// Clear previously displayed answer buttons.
+function clearGuidedOptions() {
+    if (!elements.guidedOptions) return;
+
+    elements.guidedOptions.replaceChildren();
+    elements.guidedOptions.hidden = true;
+}
+
+// Display interactive answer cards.
+function showGuidedOptions(options) {
+    const container = elements.guidedOptions;
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    options.forEach(option => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "guided-option-button";
+        button.textContent = option.label;
+        button.dataset.guidedValue = option.value;
+
+        container.appendChild(button);
+    });
+
+    container.hidden = false;
+}
+
+// Add a conversation message and preserve its history.
+function addGuidedMessage(role, message) {
+    appendMessage(role, message);
+
+    history.push({
+        role: role,
+        content: message
+    });
+}
+
+// ==========================================
+// GUIDED ANSWER SUGGESTIONS
+// ==========================================
+
+function getGuidedOptionsForQuestion(question) {
+    const q = String(question || "").toLowerCase();
+
+    if (/how many.*hours|available time|how much time|hours.*have|hours.*dedicate|dedicate.*hours|study.*hours/.test(q)) {
+        return [
+            { label: "Under 1 hour", value: "I have less than 1 hour." },
+            { label: "1–2 hours", value: "I have 1–2 hours." },
+            { label: "2–4 hours", value: "I have 2–4 hours." },
+            { label: "4–6 hours", value: "I have 4–6 hours." },
+            { label: "6+ hours", value: "I have more than 6 hours." },
+            { label: "Custom time", value: "I would like to specify my available time." }
+        ];
+    }
+
+    if (/difficulty|hardest|weakest|struggle/.test(q)) {
+        return [
+            { label: "Very difficult", value: "This topic is very difficult for me." },
+            { label: "Moderate", value: "I have moderate difficulty." },
+            { label: "A little difficult", value: "I need a little practice." },
+            { label: "Not sure", value: "I'm not sure about my difficulty level." }
+        ];
+    }
+
+    if (/break|study style|study preference/.test(q)) {
+        return [
+            { label: "Short sessions", value: "I prefer short study sessions." },
+            { label: "Long focus sessions", value: "I prefer long study sessions." },
+            { label: "Pomodoro", value: "I prefer the Pomodoro technique." },
+            { label: "Flexible", value: "I prefer a flexible schedule." }
+        ];
+    }
+
+    return [];
+}
+
+elements.guidedOptions?.addEventListener("click", event => {
+    const button = event.target.closest(".guided-option-button");
+
+    if (!button || isSending) return;
+
+    const answer = button.dataset.guidedValue;
+
+    if (!answer) return;
+
+    clearGuidedOptions();
+    sendMessage(answer);
+});
 
     // --------------------------------------------------
     // AUTHENTICATION
@@ -201,10 +335,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             removeTyping();
 
-            const assistantText =
-                data.assistant_message ||
-                data.next_question ||
-                "I've processed your request.";
+
+const assistantMessage = (data.assistant_message || "").trim();
+const nextQuestion = (data.next_question || "").trim();
+
+const assistantText =
+    assistantMessage || nextQuestion || "I've processed your request.";
 
             appendMessage("assistant", assistantText);
 
@@ -213,6 +349,47 @@ document.addEventListener("DOMContentLoaded", () => {
                 role: "assistant",
                 content: assistantText
             });
+        // GUIDED PLANNER RESPONSE HANDLING
+if (data.status === "question") {
+    guidedPlanner.active = true;
+
+    guidedPlanner.stage = Math.min(
+        guidedPlanner.stage + 1,
+        GUIDED_TOTAL_STEPS
+    );
+
+    const question = assistantText.toLowerCase();
+
+    let hint = "Answer this question to personalize your plan.";
+
+    if (/topic|chapter|subject/.test(question)) {
+        hint = "Let's understand your topics one by one.";
+    } else if (/hour|available time/.test(question)) {
+        hint = "Choose how much time you can dedicate.";
+    } else if (/difficulty|hardest|weakest/.test(question)) {
+        hint = "Identify where you need the most support.";
+    }
+
+    updateGuidedProgress(
+        guidedPlanner.stage,
+        "PERSONALIZED PLANNING",
+        hint
+    );
+
+    const options = getGuidedOptionsForQuestion(assistantText);
+
+    if (options.length) {
+        showGuidedOptions(options);
+    } else {
+        clearGuidedOptions();
+    }
+}
+
+if (data.status === "plan") {
+    guidedPlanner.active = false;
+    elements.guidedProgress.hidden = true;
+    clearGuidedOptions();
+}
 
             if (data.status === "plan" && Array.isArray(data.tasks)) {
                 history.push({

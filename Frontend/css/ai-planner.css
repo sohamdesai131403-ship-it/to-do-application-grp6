@@ -731,3 +731,267 @@
 .ai-task-item .ai-task-edit-field[type="number"] {
     font-size: 11px;
 }
+/* =========================================
+   GUIDED AI PLANNER - QUESTION EXPERIENCE
+========================================= */
+
+.ai-guided-progress {
+    margin: 16px 20px 8px;
+    padding: 17px 19px;
+    background: linear-gradient(120deg, #f0f4ff, #f8f5ff);
+    border: 1px solid #e1e7ff;
+    border-radius: 14px;
+    animation: guidedFadeIn 0.35s ease;
+}
+
+.ai-guided-progress[hidden],
+.ai-guided-options[hidden] {
+    display: none !important;
+}
+
+.guided-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+#guidedStepTitle {
+    color: #6558d9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+#guidedStepCount {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.guided-progress-track {
+    width: 100%;
+    height: 7px;
+    background: #e4e8f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.guided-progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #2563eb, #805cf6);
+    transition: width 0.45s ease;
+}
+
+#guidedProgressHint {
+    margin: 10px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ANSWER OPTIONS */
+
+.ai-guided-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    padding: 14px 20px 18px;
+    animation: guidedFadeIn 0.3s ease;
+}
+
+.guided-option-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 54px;
+    padding: 13px 15px;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.guided-option-button:hover {
+    color: #2563eb;
+    background: #f5f8ff;
+    border-color: #8bafff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.09);
+}
+
+.guided-option-button:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.2);
+    outline-offset: 2px;
+}
+
+.guided-option-button:active {
+    transform: scale(0.98);
+}
+
+/* QUESTION ANIMATION */
+
+@keyframes guidedFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .ai-guided-progress {
+        margin: 12px;
+        padding: 14px;
+    }
+
+    .ai-guided-options {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .guided-option-button {
+        min-height: 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-guided-progress,
+    .ai-guided-options,
+    .guided-progress-fill,
+    .guided-option-button {
+        animation: none;
+        transition: none;
+    }
+}
+/* ==========================================
+   GUIDED PLANNER — PREMIUM UI
+========================================== */
+
+.ai-guided-progress[hidden],
+.ai-guided-options[hidden] {
+    display: none !important;
+}
+
+.ai-guided-progress {
+    margin: 14px 20px;
+    padding: 18px;
+    background: linear-gradient(135deg, #f0f5ff, #f7f3ff);
+    border: 1px solid #dce5ff;
+    border-radius: 14px;
+    animation: guidedFadeIn 0.3s ease;
+}
+
+.guided-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+#guidedStepCount {
+    color: #635bdb;
+    white-space: nowrap;
+}
+
+.guided-progress-track {
+    height: 7px;
+    overflow: hidden;
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.guided-progress-fill {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(90deg, #2563eb, #8b5cf6);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#guidedProgressHint {
+    margin: 11px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ai-guided-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 20px;
+    animation: guidedFadeIn 0.25s ease;
+}
+
+.guided-option-button {
+    min-height: 48px;
+    padding: 12px 15px;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #dbe3f0;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.guided-option-button:hover {
+    color: #2563eb;
+    background: #eff6ff;
+    border-color: #93c5fd;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.guided-option-button:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.2);
+    outline-offset: 2px;
+}
+
+@keyframes guidedFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .ai-guided-progress {
+        margin: 10px 12px;
+        padding: 14px;
+    }
+
+    .ai-guided-options {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+}

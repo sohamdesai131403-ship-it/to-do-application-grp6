@@ -160,6 +160,25 @@
                         </button>
                     </div>
 
+<!-- GUIDED PLANNER PROGRESS -->
+<div class="ai-guided-progress" id="guidedProgress" hidden>
+    <div class="guided-progress-header">
+        <span id="guidedStepTitle">PERSONALIZED PLANNING</span>
+        <span id="guidedStepCount">Step 1 of 5</span>
+    </div>
+
+    <div class="guided-progress-track">
+        <div
+            class="guided-progress-fill"
+            id="guidedProgressFill">
+        </div>
+    </div>
+
+    <p id="guidedProgressHint">
+        A few quick questions will help us build your plan.
+    </p>
+</div>
+
                     <!-- CONVERSATION MESSAGES -->
                     <div
                         class="ai-chat-messages"
@@ -188,6 +207,14 @@
                         </div>
 
                     </div>
+
+<!-- GUIDED ANSWER OPTIONS -->
+<div
+    class="ai-guided-options"
+    id="guidedOptions"
+    aria-label="Suggested answers"
+    hidden>
+</div>
 
                     <!-- SUGGESTED PROMPTS -->
                     <div class="ai-quick-prompts" id="quickPrompts">
@@ -300,12 +327,9 @@
 
 <!-- APPLICATION SCRIPTS -->
 <script src="js/api.js"></script>
+<script src="js/app.js"></script>
 <script src="js/sidebar.js"></script>
 <script src="js/ai-planner.js"></script>
 
 </body>
 </html>
-<script src="js/api.js"></script>
-<script src="js/app.js"></script>
-<script src="js/sidebar.js"></script>
-<script src="js/ai-planner.js"></script>
