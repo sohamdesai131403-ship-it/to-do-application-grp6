@@ -298,3 +298,35 @@ class MasterOverviewOut(BaseModel):
     global_completed: int
     global_pending: int
     completion_rate: int
+
+# ============================================================
+# TASKFLOW AI PLANNER SCHEMAS
+# ============================================================
+
+class AIPlannerHistoryMessage(StrictModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=2000)
+
+
+class AIPlannerRequest(StrictModel):
+    message: str = Field(min_length=1, max_length=2000)
+    history: List[AIPlannerHistoryMessage] = Field(
+        default_factory=list,
+        max_length=12
+    )
+    today: Optional[date] = None
+
+
+class AIPlannerTaskOut(StrictModel):
+    title: str = Field(min_length=1, max_length=255)
+    description: str = Field(default="", max_length=5000)
+    priority: Priority
+    due_date: str = Field(default="", max_length=10)
+    estimated_minutes: int = Field(ge=1, le=1440)
+
+
+class AIPlannerResponse(StrictModel):
+    status: Literal["question", "plan"]
+    assistant_message: str = Field(max_length=2000)
+    next_question: str = Field(default="", max_length=1000)
+    tasks: List[AIPlannerTaskOut] = Field(default_factory=list)

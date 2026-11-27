@@ -20,8 +20,10 @@ from schemas import (
     AdminVerifyIn, CategoryCreate, CategoryOut, LoginIn, MasterLoginIn,
     MasterOverviewOut, MessageOut, PasswordChange, ProfileUpdate, RegisterIn,
     TaskCreate, TaskOut, TaskStatsOut, TaskUpdate, TokenOut, UserOut,
-    validate_new_password,
+AIPlannerRequest, AIPlannerResponse,
+validate_new_password,
 )
+from ai_service import AIServiceError, generate_planner_reply
 from security import (
     DUMMY_HASH, create_access_token, decode_access_token, hash_password,
     login_limiter, verify_password,
@@ -429,6 +431,51 @@ def delete_category(category_id: int, user: User = Depends(get_current_user), db
 
 
 # ---------------------------------------------------------------- TASK ROUTES
+
+# ============================================================
+# TASKFLOW AI PLANNER ROUTE
+# ============================================================
+
+@app.post(
+    "/api/ai/planner/chat",
+    response_model=AIPlannerResponse
+)
+async def ai_planner_chat(
+    payload: AIPlannerRequest,
+    user: User = Depends(get_current_user),
+):
+    """Handle authenticated TaskFlow AI conversations."""
+
+    try:
+        history = [
+            item.model_dump()
+            for item in payload.history
+        ]
+
+        current_date = (
+            payload.today or date.today()
+        ).isoformat()
+
+        result = await generate_planner_reply(
+            message=payload.message,
+            history=history,
+            today=current_date,
+        )
+
+        return AIPlannerResponse.model_validate(result)
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        ) from exc
+
+    except AIServiceError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="TaskFlow AI is temporarily unavailable. Please try again.",
+        ) from exc
+
 def task_to_dict(task: Task) -> dict:
     return {
         "task_id": task.task_id,
