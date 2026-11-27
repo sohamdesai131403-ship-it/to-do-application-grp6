@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow AI Planner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/ai-planner.css">
+</head>
+
+<body>
+
+<div class="app-layout" id="appLayout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <i data-lucide="square-check-big"></i>
+            </div>
+
+            <div class="logo-text">TaskFlow</div>
+
+            <button
+                class="sidebar-collapse-btn"
+                id="sidebarCollapseBtn"
+                aria-label="Collapse sidebar">
+                <i data-lucide="panel-left-close"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-label">Main Menu</div>
+
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">
+                    <i data-lucide="layout-dashboard"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="task-list.html" class="nav-item">
+                <span class="nav-icon">
+                    <i data-lucide="list-checks"></i>
+                </span>
+                <span>Task List</span>
+            </a>
+
+            <a href="add-task.html" class="nav-item">
+                <span class="nav-icon">
+                    <i data-lucide="plus-square"></i>
+                </span>
+                <span>Add Task</span>
+            </a>
+
+            <a href="ai-planner.html" class="nav-item active">
+                <span class="nav-icon">
+                    <i data-lucide="sparkles"></i>
+                </span>
+                <span>AI Planner</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="profile.html" class="profile-trigger">
+                <span class="user-avatar" id="userAvatar">TF</span>
+
+                <span class="profile-label">
+                    <span class="user-name" id="userName">TaskFlow User</span>
+                    <span class="user-role" id="userRole">User</span>
+                </span>
+            </a>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button
+                    class="hamburger"
+                    id="hamburgerBtn"
+                    aria-label="Open navigation">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <h1 class="page-title">AI Planner</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-time-widget">
+                    <div id="currentDate">AI Powered Planning</div>
+                    <div id="currentTime">Your personal assistant</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-content ai-page-content">
+
+            <!-- INTRODUCTION -->
+            <section class="ai-welcome">
+                <div class="ai-welcome-icon">
+                    <i data-lucide="sparkles"></i>
+                </div>
+
+                <div>
+                    <span class="ai-eyebrow">YOUR PERSONAL PRODUCTIVITY ASSISTANT</span>
+                    <h2>Let's plan something great.</h2>
+                    <p>
+                        Tell me what you want to accomplish.
+                        I'll ask the right questions and build a plan with you.
+                    </p>
+                </div>
+            </section>
+
+            <!-- PLANNER WORKSPACE -->
+            <section class="ai-planner-grid">
+
+                <!-- CHAT PANEL -->
+                <div class="ai-chat-card">
+
+                    <div class="ai-chat-header">
+                        <div class="ai-assistant-info">
+                            <div class="ai-avatar">
+                                <i data-lucide="bot"></i>
+                            </div>
+
+                            <div>
+                                <h3>TaskFlow AI</h3>
+                                <span class="ai-online-status">
+                                    <span class="online-dot"></span>
+                                    Ready to help
+                                </span>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="ai-new-chat"
+                            id="newChatButton">
+                            <i data-lucide="plus"></i>
+                            New conversation
+                        </button>
+                    </div>
+
+                    <!-- CONVERSATION MESSAGES -->
+                    <div
+                        class="ai-chat-messages"
+                        id="chatMessages"
+                        aria-live="polite"
+                        aria-label="AI conversation">
+
+                        <div class="chat-message assistant-message">
+                            <div class="message-avatar">
+                                <i data-lucide="sparkles"></i>
+                            </div>
+
+                            <div class="message-content">
+                                <div class="message-name">TaskFlow AI</div>
+
+                                <div class="message-bubble">
+                                    Hey! I'm your personal productivity assistant.
+
+                                    Tell me about an exam, assignment, project,
+                                    deadline or goal you want to accomplish.
+
+                                    I'll ask a few questions and create a
+                                    personalized task plan for you.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- SUGGESTED PROMPTS -->
+                    <div class="ai-quick-prompts" id="quickPrompts">
+                        <span>Try asking:</span>
+
+                        <button type="button" data-prompt="I have an exam tomorrow. Help me prepare.">
+                            <i data-lucide="book-open"></i>
+                            Prepare for an exam
+                        </button>
+
+                        <button type="button" data-prompt="I need to complete a college assignment. Help me plan it.">
+                            <i data-lucide="graduation-cap"></i>
+                            Plan an assignment
+                        </button>
+
+                        <button type="button" data-prompt="I want to build a software project. Help me organize it.">
+                            <i data-lucide="code"></i>
+                            Plan a project
+                        </button>
+                    </div>
+
+                    <!-- MESSAGE INPUT -->
+                    <form class="ai-input-area" id="chatForm">
+
+                        <textarea
+                            id="chatInput"
+                            rows="1"
+                            maxlength="2000"
+                            placeholder="Tell me what you want to accomplish..."
+                            aria-label="Message TaskFlow AI"
+                            required></textarea>
+
+                        <button
+                            type="submit"
+                            class="ai-send-button"
+                            id="sendButton"
+                            aria-label="Send message">
+                            <i data-lucide="send"></i>
+                        </button>
+
+                        <div class="ai-input-hint">
+                            TaskFlow AI can make mistakes. Review plans before saving.
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- GENERATED PLAN PANEL -->
+                <aside class="ai-plan-card">
+
+                    <div class="ai-plan-header">
+                        <div>
+                            <span class="ai-eyebrow">YOUR PROPOSED PLAN</span>
+                            <h3>Generated Tasks</h3>
+                        </div>
+
+                        <span class="ai-task-count" id="planCount">0 tasks</span>
+                    </div>
+
+                    <div id="planEmptyState" class="ai-plan-empty">
+                        <div class="plan-empty-icon">
+                            <i data-lucide="clipboard-list"></i>
+                        </div>
+
+                        <h4>Your plan will appear here</h4>
+
+                        <p>
+                            Start a conversation with TaskFlow AI.
+                            Once we understand your goal, your personalized
+                            tasks will appear here.
+                        </p>
+                    </div>
+
+                    <div
+                        id="generatedTasks"
+                        class="generated-tasks"
+                        hidden>
+                    </div>
+
+                    <div class="ai-plan-footer" id="planActions" hidden>
+
+                        <div class="plan-selection-info">
+                            <span id="selectedTaskCount">0 selected</span>
+                            <span>Review before saving</span>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="saveTasksButton"
+                            class="ai-save-button"
+                            disabled>
+                            <i data-lucide="check-check"></i>
+                            Add selected tasks
+                        </button>
+
+                    </div>
+
+                </aside>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- APPLICATION SCRIPTS -->
+<script src="js/api.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/ai-planner.js"></script>
+
+</body>
+</html>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/ai-planner.js"></script>
