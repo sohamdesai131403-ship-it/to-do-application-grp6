@@ -24,7 +24,10 @@ guidedOptions: document.getElementById("guidedOptions"),
 guidedStepTitle: document.getElementById("guidedStepTitle"),
 guidedStepCount: document.getElementById("guidedStepCount"),
 guidedProgressFill: document.getElementById("guidedProgressFill"),
-guidedProgressHint: document.getElementById("guidedProgressHint")
+guidedProgressHint: document.getElementById("guidedProgressHint"),
+userName: document.getElementById("userName"),
+userRole: document.getElementById("userRole"),
+userAvatar: document.getElementById("userAvatar")
 };
     
 
@@ -40,6 +43,22 @@ guidedProgressHint: document.getElementById("guidedProgressHint")
     let isSaving = false;
 
     const MAX_HISTORY = 12;
+    function setupUserProfile() {
+    const session = api.getSession?.() || {};
+    const name = session.name || "TaskFlow User";
+    const role = session.role === "admin" ? "Administrator" : "TaskFlow User";
+
+    if (elements.userName) elements.userName.textContent = name;
+    if (elements.userRole) elements.userRole.textContent = role;
+    if (elements.userAvatar) {
+        elements.userAvatar.textContent = name
+            .split(/\s+/)
+            .map(part => part[0])
+            .slice(0, 2)
+            .join("")
+            .toUpperCase();
+    }
+}
 
     // ==========================================
 // GUIDED PLANNER STATE
@@ -782,6 +801,7 @@ if (data.status === "plan") {
 
     refreshIcons();
     requireLogin();
+    setupUserProfile();
 
     console.log("TaskFlow AI Planner initialized successfully.");
 });
